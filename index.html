@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lista de espera · Raíssa Magalhães</title>
+<meta property="og:title" content="Lista de espera · Raíssa Magalhães">
+<meta property="og:description" content="Lista de espera da abertura da agenda de consultas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Monsieur+La+Doulaise&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+button:disabled { opacity: .7; cursor: default; }
+/* Layout: faixas de tecido empilhadas como na referência (vinho cotelê, verde veludo, marrom veludo); foto entre faixas; formulário em cartão off-white sobre o verde. Visual único, igual em qualquer tema. */
+:root {
+  --wine: #4E1519;
+  --olive: #4F5A25;
+  --cocoa: #2E1E17;
+  --paper: #FAF8F4;
+  --cream: #F3E7C9;
+  --ink: #2B201B;
+  --muted: #6B5E56;
+  --line: #E3DBD1;
+  --error: #9E2F2A;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --mottle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+.app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--cocoa) url("textura.jpg") center top / cover no-repeat; overflow: hidden; }
+@media (min-width: 480px) { .app { margin-block: 24px; min-height: 0; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); } }
+[hidden] { display: none !important; }
+html { background: #120C09; }
+body { margin: 0; min-height: 100%; background: #120C09; color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.4; }
+.band { position: relative; padding-left: max(42px, env(safe-area-inset-left, 0px)); padding-right: max(42px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 560px; margin: 0 auto; position: relative; }
+
+/* Tecidos */
+.corduroy {
+  background-color: var(--wine);
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.22) 1px 3px, rgba(255,255,255,0) 3px 4px),
+    radial-gradient(120% 80% at 50% 40%, rgba(255,255,255,.06), rgba(0,0,0,.28));
+}
+.velvet-olive { background-color: var(--olive); background-image: var(--grain), var(--mottle), radial-gradient(140% 90% at 30% 20%, rgba(255,255,255,.08), rgba(0,0,0,.3)); }
+.velvet-cocoa { background-color: var(--cocoa); background-image: var(--grain), var(--mottle), radial-gradient(140% 90% at 70% 10%, rgba(255,255,255,.06), rgba(0,0,0,.25)); }
+
+.mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; color: var(--cream); line-height: 1.45; }
+
+/* Topo */
+.hero { padding-block: 40px 12px; text-align: center; color: var(--cream); }
+.hero .inner { display: grid; gap: 10px; justify-items: center; }
+.hero h1 { margin: 0; display: grid; gap: 8px; justify-items: center; color: var(--cream); font-weight: 400; }
+.hero h1 .big { font-family: var(--font-display); font-size: clamp(30px, 8vw, 38px); line-height: 1; }
+.hero h1 .caps { font-family: var(--font-body); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 11.5px; }
+.hero .mono { opacity: .85; margin-top: 6px; }
+.name + .mono { margin-top: -6px; }
+.name { font-family: var(--font-script); font-weight: 400; font-size: clamp(32px, 8.5vw, 40px); line-height: 1; margin: 16px 0 0; color: var(--cream); }
+.flourish { width: 200px; max-width: 70%; height: auto; margin-top: -4px; color: var(--cream); opacity: .8; }
+
+/* Foto */
+.photo-band { padding-block: 8px 24px; }
+.photo-band .inner { display: grid; gap: 12px; justify-items: center; }
+.photo { margin: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,.4); aspect-ratio: 1 / 1; width: 220px; max-width: 100%; border: 3px solid rgba(243,231,201,.85); }
+.bye { margin: 4px 0 0; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.25; color: var(--cream); text-align: center; max-width: 26ch; text-wrap: balance; }
+.intro { margin: 0; font-size: 15.5px; color: var(--cream); max-width: 46ch; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+.side { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+
+/* Diferenciais */
+.why { padding-block: 32px; color: var(--cream); }
+.why .inner { display: grid; gap: 18px; }
+.why h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 6vw, 28px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.why h2 em { font-style: italic; }
+.item { display: grid; gap: 4px; border-top: 1px solid rgba(243,231,201,.25); padding-top: 12px; }
+.item h3 { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 18px; color: var(--cream); }
+.item p { margin: 0; color: rgba(243,231,201,.82); font-size: 13.5px; max-width: 52ch; }
+
+/* Formulário */
+.form-band { padding-block: 24px 36px; }
+.form-band .inner { display: grid; gap: 18px; }
+.form-band .mono { text-align: center; }
+form, .done { background-color: var(--paper); background-image: var(--grain); border-radius: 6px; padding: 28px 22px; display: grid; gap: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+form > h2, .done h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--wine); }
+.field { display: grid; gap: 6px; min-width: 0; }
+label { font-weight: 600; font-size: 13px; color: var(--ink); }
+.hint { font-size: 13px; color: var(--muted); }
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; padding: 12px;
+}
+textarea { min-height: 90px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; font-weight: 400; }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--wine); }
+details { font-size: 14px; color: var(--muted); }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details p { margin: 8px 0 0; }
+.err { color: var(--error); font-size: 13px; }
+.err:empty { display: none; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+button {
+  font: inherit; font-weight: 700; letter-spacing: .01em; color: var(--cream); border: 0; border-radius: 6px; padding: 14px 18px; cursor: pointer; font-size: 15px;
+  background-color: #24170F;
+  background-image: var(--grain), repeating-linear-gradient(180deg, rgba(255,235,210,.07) 0 1px, rgba(0,0,0,.35) 1px 3px, rgba(255,255,255,0) 3px 4px), radial-gradient(120% 140% at 50% 0%, rgba(255,220,190,.10), rgba(0,0,0,.3));
+  box-shadow: inset 0 0 0 1px rgba(243,231,201,.12);
+}
+button:hover { filter: brightness(1.12); }
+.done p { margin: 0; font-size: 15.5px; }
+.done .sign { font-family: var(--font-script); font-size: 40px; color: var(--wine); line-height: 1; }
+
+/* Rodapé */
+.foot { padding-block: 16px 40px; }
+.foot .inner { padding-top: 12px; }
+.foot .inner { display: grid; gap: 10px; }
+.foot .small { font-size: 13px; color: rgba(243,231,201,.75); margin: 0; }
+.preview { font-size: 12px; color: rgba(243,231,201,.6); border: 1px dashed rgba(243,231,201,.3); border-radius: 6px; padding: 8px 12px; margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) { .done { animation: rise .4s ease-out; } @keyframes rise { from { transform: translateY(8px); } to { transform: none; } } }
+</style>
+</head>
+<body>
+
+
+<div class="app">
+<section class="band hero">
+  <div class="inner">
+    <h1><span class="big">Lista de espera</span><span class="caps">Abertura da agenda de consultas</span></h1>
+    <p class="name">Raíssa Magalhães</p>
+    <span class="mono">Atendimentos como médica clínica geral</span>
+  </div>
+</section>
+
+<section class="band why" aria-labelledby="why-title">
+  <div class="inner">
+    <h2 id="why-title">Você merece alguém que <em>te escute</em>.</h2>
+    <div class="item"><h3>Mente e estilo de vida</h3><p>Meu foco é uma saúde integral, olhada como um todo: saúde mental, sono, rotina, alimentação, emoções e metabolismo, tudo o que faz a sua saúde e a sua vida ficarem mais leves.</p></div>
+    <div class="item"><h3>Tempo e escuta de qualidade</h3><p>Consulta sem pressa, de mais ou menos 1 hora, para entender toda a sua história do início ao fim, sem olhar só para o sintoma que te trouxe até aqui.</p></div>
+  </div>
+</section>
+
+<section class="band form-band">
+  <div class="inner">
+    <span class="mono">Quando a agenda abrir, entraremos em contato</span>
+
+    <form id="waitlist" novalidate>
+      <h2>Entrar na lista</h2>
+
+      <div class="field">
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome_completo" type="text" autocomplete="name" placeholder="Seu nome e sobrenome" required>
+        <span class="err" id="nome-err"></span>
+      </div>
+
+      <div class="field">
+        <label for="whats">Telefone / WhatsApp</label>
+        <input id="whats" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(11) 91234-5678" required>
+        <span class="err" id="whats-err"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" required>
+        <span class="err" id="email-err"></span>
+      </div>
+
+      <div class="field">
+        <label for="porque">Por que escolheu a Rai para gerenciar a sua saúde?</label>
+        <textarea id="porque" name="por_que" maxlength="600" placeholder="Me conta o que você procura num acompanhamento"></textarea>
+        <span class="hint">Não precisa contar detalhes de saúde aqui. Isso a gente conversa na consulta.</span>
+      </div>
+
+      <div class="field">
+        <label for="origem">Como você me conheceu?</label>
+        <select id="origem" name="como_conheceu" required>
+          <option value="">Escolhe uma opção</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+          <option value="indicacao">Indicação de alguém</option>
+          <option value="outro">Outro jeito</option>
+        </select>
+        <span class="err" id="origem-err"></span>
+      </div>
+
+      <div class="field">
+        <label class="consent" for="consent">
+          <input id="consent" name="consentimento" type="checkbox" required>
+          <span>Autorizo que Raíssa Magalhães guarde meus dados para entrar em contato quando a agenda abrir. Posso sair da lista quando quiser.</span>
+        </label>
+        <span class="err" id="consent-err"></span>
+      </div>
+
+      <details>
+        <summary>Como seus dados são usados</summary>
+        <p>Seus dados ficam numa planilha privada, usada só para avisos da agenda. Eles não são vendidos nem passados para ninguém, e você pode pedir a exclusão quando quiser.</p>
+      </details>
+
+      <span class="err" id="envio-err" role="alert"></span>
+      <button type="submit" id="enviar">Quero entrar na lista</button>
+    </form>
+
+    <section class="done" id="done" hidden aria-live="polite">
+      <h2 id="done-title">Recebi seus dados.</h2>
+      <p>Vai ser um prazer te escutar e traçar com você um plano de melhora, juntas. A mensagem para marcar a sua consulta chega em breve.</p>
+      <span class="sign">Rai</span>
+    </section>
+  </div>
+</section>
+
+<section class="band photo-band">
+  <div class="inner">
+    <figure class="photo"><img src="foto.jpg" alt="Raíssa Magalhães sorrindo, de camisa clara"></figure>
+    <p class="bye">Até breve. Vai ser um prazer cuidar da sua saúde com você.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="inner">
+    <span class="mono">Raíssa Magalhães · @medraissa</span>
+    <p class="small">Este formulário não serve para atendimento. Em caso de urgência, procure o pronto-socorro ou ligue 192. Para conversar com alguém a qualquer hora, o CVV atende no 188.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbyXJPpzDV3YcNUc54dCYO8eFowfVrJ2qcpml97NEKkdV5TRqEmmDyMqzY1mTdzNMmUm/exec";
+(function () {
+  var sel = document.getElementById("origem");
+  var h = (new URLSearchParams(location.search).get("origem") || (location.hash || "").replace("#", "")).toLowerCase();
+  if (["instagram", "tiktok", "indicacao"].indexOf(h) >= 0) sel.value = h;
+
+  var whats = document.getElementById("whats");
+  whats.addEventListener("input", function () {
+    var d = whats.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if (d.length > 2) out = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) out = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(d.length - 4);
+    whats.value = out;
+  });
+
+  function setErr(id, el, msg) {
+    document.getElementById(id).textContent = msg || "";
+    if (el) el.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+
+  var form = document.getElementById("waitlist");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = document.getElementById("nome"), email = document.getElementById("email"), consent = document.getElementById("consent");
+    var ok = true;
+    ok = setErr("nome-err", nome, nome.value.trim().split(/\s+/).length >= 2 ? "" : "Escreve o nome completo, com sobrenome.") && ok;
+    ok = setErr("whats-err", whats, whats.value.replace(/\D/g, "").length >= 10 ? "" : "Coloca o DDD e o número, com 10 ou 11 dígitos.") && ok;
+    ok = setErr("email-err", email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) ? "" : "Confere o e-mail. Ele precisa ter @ e um domínio, tipo voce@email.com.") && ok;
+    ok = setErr("origem-err", sel, sel.value ? "" : "Me conta como você me conheceu.") && ok;
+    ok = setErr("consent-err", consent, consent.checked ? "" : "Para entrar na lista, preciso da sua autorização.") && ok;
+    if (!ok) { var first = form.querySelector("[aria-invalid=true]"); if (first) first.focus(); return; }
+    var btn = document.getElementById("enviar"), envioErr = document.getElementById("envio-err");
+    envioErr.textContent = "";
+    btn.disabled = true; btn.textContent = "Enviando...";
+    var dados = { nome: nome.value.trim(), whatsapp: whats.value.trim(), email: email.value.trim(),
+      porque: document.getElementById("porque").value.trim(), origem: sel.value, consentimento: consent.checked };
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(dados) })
+      .then(function () {
+        var primeiro = dados.nome.split(/\s+/)[0];
+        document.getElementById("done-title").textContent = "Obrigada, " + primeiro + ".";
+        form.hidden = true;
+        document.getElementById("done").hidden = false;
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Quero entrar na lista";
+        envioErr.textContent = "Não consegui enviar agora. Confere a internet e tenta de novo em alguns segundos.";
+      });
+  });
+})();
+</script>
+
+</body>
+</html>
