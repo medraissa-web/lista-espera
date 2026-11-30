@@ -7,114 +7,118 @@
 <meta property="og:title" content="Lista de espera · Raíssa Magalhães">
 <meta property="og:description" content="Lista de espera da abertura da agenda de consultas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Monsieur+La+Doulaise&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 button:disabled { opacity: .7; cursor: default; }
-/* Identidade da logo: papel marrom texturizado, nome em serifa pesada em baixo-relevo, microtextos em Jost fino com espaçamento largo. */
+/* Layout: faixas de tecido empilhadas como na referência (vinho cotelê, verde veludo, marrom veludo); foto entre faixas; formulário em cartão off-white sobre o verde. Visual único, igual em qualquer tema. */
 :root {
-  --bg: #38221A;
-  --deep: #24150F;
-  --cream: #EBD3C3;
-  --cream-2: rgba(235,211,195,.78);
-  --field: #F1E4D9;
-  --ink: #2A1912;
-  --muted: #6E5649;
-  --error-on-dark: #F2A99A;
+  --wine: #4E1519;
+  --olive: #4F5A25;
+  --cocoa: #2E1E17;
+  --paper: #FAF8F4;
+  --cream: #F3E7C9;
+  --ink: #2B201B;
+  --muted: #6B5E56;
+  --line: #E3DBD1;
   --error: #9E2F2A;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Jost", "Futura", system-ui, sans-serif;
-  color-scheme: dark;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --mottle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { background: #1A0F0A; }
-body { margin: 0; min-height: 100%; background: #1A0F0A; color: var(--cream); font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 1.45; }
-.app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--bg) url("textura.jpg") center top / cover no-repeat; overflow: hidden; }
+.app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--cocoa) url("textura.jpg") center top / cover no-repeat; overflow: hidden; }
 @media (min-width: 480px) { .app { margin-block: 24px; min-height: 0; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); } }
+[hidden] { display: none !important; }
+html { background: #120C09; }
+body { margin: 0; min-height: 100%; background: #120C09; color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.4; }
 .band { position: relative; padding-left: max(42px, env(safe-area-inset-left, 0px)); padding-right: max(42px, env(safe-area-inset-right, 0px)); }
 .inner { max-width: 560px; margin: 0 auto; position: relative; }
 
-/* Baixo-relevo, como na logo */
-.deboss {
-  font-family: var(--font-display); font-weight: 700; color: #33201A; letter-spacing: -.005em;
-  -webkit-text-stroke: 1px rgba(14,7,4,.85);
-  text-shadow: 1.5px 2px 1px rgba(255,210,185,.20), -1px -1px 1px rgba(0,0,0,.45);
+/* Tecidos */
+.corduroy {
+  background-color: var(--wine);
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.22) 1px 3px, rgba(255,255,255,0) 3px 4px),
+    radial-gradient(120% 80% at 50% 40%, rgba(255,255,255,.06), rgba(0,0,0,.28));
 }
-.caps { font-family: var(--font-body); font-weight: 400; text-transform: uppercase; letter-spacing: .32em; font-size: 10.5px; color: var(--cream); }
+.velvet-olive { background-color: var(--olive); background-image: var(--grain), var(--mottle), radial-gradient(140% 90% at 30% 20%, rgba(255,255,255,.08), rgba(0,0,0,.3)); }
+.velvet-cocoa { background-color: var(--cocoa); background-image: var(--grain), var(--mottle), radial-gradient(140% 90% at 70% 10%, rgba(255,255,255,.06), rgba(0,0,0,.25)); }
 
-/* Topo / logo */
-.hero { padding-block: 56px 18px; text-align: center; }
-.hero .inner { display: grid; justify-items: center; }
-.hero .caps { margin-right: -.32em; }
-.name { margin: 16px 0 0; font-size: clamp(44px, 14vw, 58px); line-height: .98; }
-.name span { display: block; }
-.tag { margin: 16px 0 0; font-weight: 300; letter-spacing: .14em; font-size: 13px; line-height: 1.6; color: var(--cream); }
-.title { margin: 40px 0 0; display: grid; gap: 8px; justify-items: center; }
-.title .deboss { font-size: 30px; line-height: 1; font-weight: 500; }
-.title .caps { font-size: 9.5px; letter-spacing: .26em; }
+.mono { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; color: var(--cream); line-height: 1.45; }
 
-/* Diferenciais */
-.why { padding-block: 26px 28px; }
-.why .inner { display: grid; gap: 16px; }
-.why h2 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.15; margin: 0; color: var(--cream); text-wrap: balance; }
-.why h2 em { font-style: italic; }
-.item { display: grid; gap: 4px; border-top: 1px solid rgba(235,211,195,.18); padding-top: 12px; }
-.item h3 { margin: 0; font-family: var(--font-body); font-weight: 400; text-transform: uppercase; letter-spacing: .2em; font-size: 10.5px; color: var(--cream); }
-.item p { margin: 0; color: var(--cream-2); font-weight: 300; font-size: 13.5px; max-width: 52ch; }
-
-/* Formulário em baixo-relevo */
-.form-band { padding-block: 14px 32px; }
-.form-band .inner { display: grid; gap: 16px; }
-.form-band > .inner > .caps { text-align: center; font-size: 9.5px; letter-spacing: .22em; line-height: 1.7; }
-form, .done {
-  border-radius: 6px; padding: 26px 20px; display: grid; gap: 14px;
-  background: rgba(20,10,6,.16);
-  box-shadow: inset 0 2px 7px rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,214,190,.10), 0 1px 0 rgba(255,214,190,.06);
-}
-form > h2, .done h2 { margin: 0 0 2px; font-size: 26px; line-height: 1.05; font-weight: 500; }
-.field { display: grid; gap: 6px; min-width: 0; }
-label { font-weight: 400; font-size: 13px; color: var(--cream); }
-.hint { font-size: 12.5px; font-weight: 300; color: var(--cream-2); }
-input[type=text], input[type=email], input[type=tel], select, textarea {
-  width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--field); border: 1px solid rgba(0,0,0,.25); border-radius: 4px; padding: 11px 12px;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,.18);
-}
-::placeholder { color: #9A8274; }
-select { color-scheme: light; }
-textarea { min-height: 86px; resize: vertical; }
-input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-.consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 13px; font-weight: 300; }
-.consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: #6B4231; }
-details { font-size: 13px; font-weight: 300; color: var(--cream-2); }
-summary { cursor: pointer; font-weight: 400; color: var(--cream); }
-details p { margin: 8px 0 0; }
-.err { color: var(--error-on-dark); font-size: 12.5px; }
-.err:empty { display: none; }
-[aria-invalid="true"] { border-color: var(--error-on-dark) !important; box-shadow: 0 0 0 1px var(--error-on-dark); }
-button {
-  font: inherit; font-weight: 500; text-transform: uppercase; letter-spacing: .22em; font-size: 11.5px; color: var(--cream);
-  border: 0; border-radius: 4px; padding: 15px 18px; cursor: pointer; margin-top: 4px;
-  background: #4A2C20 url("textura.jpg") center / 600px auto;
-  box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,214,190,.18), inset 0 -2px 4px rgba(0,0,0,.35);
-}
-button:hover { filter: brightness(1.15); }
-.done p { margin: 0; font-size: 15px; font-weight: 300; color: var(--cream); }
-.done .sign { font-size: 34px; line-height: 1; }
+/* Topo */
+.hero { padding-block: 40px 12px; text-align: center; color: var(--cream); }
+.hero .inner { display: grid; gap: 10px; justify-items: center; }
+.hero h1 { margin: 0; display: grid; gap: 8px; justify-items: center; color: var(--cream); font-weight: 400; }
+.hero h1 .big { font-family: var(--font-display); font-size: clamp(30px, 8vw, 38px); line-height: 1; }
+.hero h1 .caps { font-family: var(--font-body); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: 11.5px; }
+.hero .mono { opacity: .85; margin-top: 6px; }
+.name + .mono { margin-top: -6px; }
+.name { font-family: var(--font-script); font-weight: 400; font-size: clamp(32px, 8.5vw, 40px); line-height: 1; margin: 16px 0 0; color: var(--cream); }
+.flourish { width: 200px; max-width: 70%; height: auto; margin-top: -4px; color: var(--cream); opacity: .8; }
 
 /* Foto */
-.photo-band { padding-block: 6px 22px; }
-.photo-band .inner { display: grid; gap: 14px; justify-items: center; }
-.photo { margin: 0; border-radius: 50%; overflow: hidden; aspect-ratio: 1 / 1; width: 200px; max-width: 100%; box-shadow: 0 0 0 6px rgba(20,10,6,.18), inset 0 0 0 1px rgba(0,0,0,.4), 0 14px 30px rgba(0,0,0,.45); }
+.photo-band { padding-block: 8px 24px; }
+.photo-band .inner { display: grid; gap: 12px; justify-items: center; }
+.photo { margin: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,.4); aspect-ratio: 1 / 1; width: 220px; max-width: 100%; border: 3px solid rgba(243,231,201,.85); }
+.bye { margin: 4px 0 0; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.25; color: var(--cream); text-align: center; max-width: 26ch; text-wrap: balance; }
+.intro { margin: 0; font-size: 15.5px; color: var(--cream); max-width: 46ch; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
-.bye { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 17px; line-height: 1.3; color: var(--cream); text-align: center; max-width: 26ch; text-wrap: balance; }
+.side { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+
+/* Diferenciais */
+.why { padding-block: 32px; color: var(--cream); }
+.why .inner { display: grid; gap: 18px; }
+.why h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 6vw, 28px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.why h2 em { font-style: italic; }
+.item { display: grid; gap: 4px; border-top: 1px solid rgba(243,231,201,.25); padding-top: 12px; }
+.item h3 { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 18px; color: var(--cream); }
+.item p { margin: 0; color: rgba(243,231,201,.82); font-size: 13.5px; max-width: 52ch; }
+
+/* Formulário */
+.form-band { padding-block: 24px 36px; }
+.form-band .inner { display: grid; gap: 18px; }
+.form-band .mono { text-align: center; }
+form, .done { background-color: var(--paper); background-image: var(--grain); border-radius: 6px; padding: 28px 22px; display: grid; gap: 14px; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
+form > h2, .done h2 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--wine); }
+.field { display: grid; gap: 6px; min-width: 0; }
+label { font-weight: 600; font-size: 13px; color: var(--ink); }
+.hint { font-size: 13px; color: var(--muted); }
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; padding: 12px;
+}
+textarea { min-height: 90px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; font-weight: 400; }
+.consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--wine); }
+details { font-size: 14px; color: var(--muted); }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details p { margin: 8px 0 0; }
+.err { color: var(--error); font-size: 13px; }
+.err:empty { display: none; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+button {
+  font: inherit; font-weight: 700; letter-spacing: .01em; color: var(--cream); border: 0; border-radius: 6px; padding: 14px 18px; cursor: pointer; font-size: 15px;
+  background-color: #24170F;
+  background-image: var(--grain), repeating-linear-gradient(180deg, rgba(255,235,210,.07) 0 1px, rgba(0,0,0,.35) 1px 3px, rgba(255,255,255,0) 3px 4px), radial-gradient(120% 140% at 50% 0%, rgba(255,220,190,.10), rgba(0,0,0,.3));
+  box-shadow: inset 0 0 0 1px rgba(243,231,201,.12);
+}
+button:hover { filter: brightness(1.12); }
+.done p { margin: 0; font-size: 15.5px; }
+.done .sign { font-family: var(--font-script); font-size: 40px; color: var(--wine); line-height: 1; }
 
 /* Rodapé */
-.foot { padding-block: 12px 40px; }
-.foot .inner { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(235,211,195,.14); }
-.foot .caps { font-size: 9px; letter-spacing: .24em; }
-.foot .small { font-size: 12px; font-weight: 300; color: rgba(235,211,195,.68); margin: 0; }
-.preview { font-size: 12px; color: rgba(235,211,195,.6); border: 1px dashed rgba(235,211,195,.3); border-radius: 6px; padding: 8px 12px; margin: 0; }
-button:disabled { opacity: .7; cursor: default; }
+.foot { padding-block: 16px 40px; }
+.foot .inner { padding-top: 12px; }
+.foot .inner { display: grid; gap: 10px; }
+.foot .small { font-size: 13px; color: rgba(243,231,201,.75); margin: 0; }
+.preview { font-size: 12px; color: rgba(243,231,201,.6); border: 1px dashed rgba(243,231,201,.3); border-radius: 6px; padding: 8px 12px; margin: 0; }
+
 @media (prefers-reduced-motion: no-preference) { .done { animation: rise .4s ease-out; } @keyframes rise { from { transform: translateY(8px); } to { transform: none; } } }
 </style>
 </head>
@@ -124,10 +128,9 @@ button:disabled { opacity: .7; cursor: default; }
 <div class="app">
 <section class="band hero">
   <div class="inner">
-    <span class="caps">Clínica</span>
-    <p class="name deboss"><span>Raíssa</span><span>Magalhães</span></p>
-    <p class="tag">mente. sono. rotina. saúde.<br>Atendimentos como médica clínica geral</p>
-    <h1 class="title"><span class="deboss">Lista de espera</span><span class="caps">Abertura da agenda de consultas</span></h1>
+    <h1><span class="big">Lista de espera</span><span class="caps">Abertura da agenda de consultas</span></h1>
+    <p class="name">Raíssa Magalhães</p>
+    <span class="mono">Atendimentos como médica clínica geral</span>
   </div>
 </section>
 
@@ -141,10 +144,10 @@ button:disabled { opacity: .7; cursor: default; }
 
 <section class="band form-band">
   <div class="inner">
-    <span class="caps">Quando a agenda abrir, entraremos em contato</span>
+    <span class="mono">Quando a agenda abrir, entraremos em contato</span>
 
     <form id="waitlist" novalidate>
-      <h2 class="deboss">Entrar na lista</h2>
+      <h2>Entrar na lista</h2>
 
       <div class="field">
         <label for="nome">Nome completo</label>
@@ -200,9 +203,9 @@ button:disabled { opacity: .7; cursor: default; }
     </form>
 
     <section class="done" id="done" hidden aria-live="polite">
-      <h2 id="done-title" class="deboss">Recebi seus dados.</h2>
+      <h2 id="done-title">Recebi seus dados.</h2>
       <p>Vai ser um prazer te escutar e traçar com você um plano de melhora, juntas. A mensagem para marcar a sua consulta chega em breve.</p>
-      <span class="sign deboss">Rai</span>
+      <span class="sign">Rai</span>
     </section>
   </div>
 </section>
@@ -216,7 +219,7 @@ button:disabled { opacity: .7; cursor: default; }
 
 <footer class="band foot">
   <div class="inner">
-    <span class="caps">Raíssa Magalhães · @medraissa</span>
+    <span class="mono">Raíssa Magalhães · @medraissa</span>
     <p class="small">Este formulário não serve para atendimento. Em caso de urgência, procure o pronto-socorro ou ligue 192. Para conversar com alguém a qualquer hora, o CVV atende no 188.</p>
   </div>
 </footer>
